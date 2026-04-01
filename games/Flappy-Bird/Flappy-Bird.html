@@ -2,19 +2,56 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فلابي بيرد | Farha Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Farha Games | فلابي بيرد</title>
     <link rel="stylesheet" href="Flappy-Bird.css">
 </head>
-<body>
-    <div class="game-container">
-        <canvas id="gameCanvas"></canvas>
-        <div class="ui-overlay">
-            <div id="score">النقاط: 0</div>
-            <button id="restartBtn" style="display:none;">إعادة المحاولة</button>
+<body class="fb-body">
+
+    <!-- شاشة التحميل -->
+    <div id="loading-layer" class="loading-full-screen">
+        <p class="loading-game-title">FLAPPY BIRD</p>
+        <div class="progress-circle" id="circle" style="--progress: 0;">
+            <div class="percentage" id="percent">0%</div>
         </div>
-        <a href="../../dashboard.html" class="back-link">العودة للرئيسية</a>
+        <p class="loading-text">جاري تجهيز العصفور... 🐦</p>
     </div>
+
+    <!-- غلاف اللعبة -->
+    <div id="game-wrapper" class="game-wrapper" style="display:none;">
+        <canvas id="gameCanvas"></canvas>
+        <a href="/dashboard.html" class="home-link">🏠 الرئيسية</a>
+    </div>
+
     <script src="Flappy-Bird.js"></script>
+
+    <script>
+        window.onload = function () {
+            let progress = 0;
+            const pEl = document.getElementById('percent');
+            const cEl = document.getElementById('circle');
+            const lEl = document.getElementById('loading-layer');
+            const wEl = document.getElementById('game-wrapper');
+
+            const iv = setInterval(() => {
+                progress += Math.random() * 2.5 + 1;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(iv);
+                    setTimeout(() => {
+                        lEl.style.opacity = '0';
+                        lEl.style.transition = 'opacity 0.6s';
+                        setTimeout(() => {
+                            lEl.style.display = 'none';
+                            wEl.style.display = 'flex';
+                            gameInit();
+                        }, 600);
+                    }, 300);
+                }
+                pEl.innerText = progress.toFixed(1) + '%';
+                cEl.style.setProperty('--progress', progress);
+            }, 50);
+        };
+    </script>
 </body>
 </html>
