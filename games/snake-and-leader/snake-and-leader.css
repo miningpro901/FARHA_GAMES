@@ -1,109 +1,503 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 /* =========================================
-   1. التنسيقات الأساسية
+   الجسم الأساسي
    ========================================= */
-body.snake-body {
-    margin: 0; padding: 0;
+body.sal-body {
     min-height: 100vh;
-    display: flex; justify-content: center; align-items: center;
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #fff8f0 0%, #f0f4ff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+    padding: 12px 8px;
 }
 
 /* =========================================
-   2. شاشة التحميل (مهمة جداً عشان الصورة تحمل)
+   شاشة التحميل
    ========================================= */
 .loading-full-screen {
-    position: fixed; inset: 0;
+    position: fixed;
+    inset: 0;
     background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    z-index: 9999; transition: opacity 0.5s;
-}
-.progress-circle {
-    position: relative; width: 120px; height: 120px; border-radius: 50%;
-    background: conic-gradient(#ff2e63 calc(var(--progress) * 1%), rgba(255, 255, 255, 0.3) 0deg);
-    display: flex; justify-content: center; align-items: center;
-}
-.progress-circle::after {
-    content: ""; position: absolute; width: 100px; height: 100px;
-    background: #4facfe; border-radius: 50%;
-}
-.percentage { position: relative; z-index: 3; color: white; font-size: 1.5rem; font-weight: bold; }
-
-/* =========================================
-   3. حاوية اللعبة (الكارد البيضاء)
-   ========================================= */
-.game-container {
-    background: rgba(255, 255, 255, 0.98);
-    padding: 15px; border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-    text-align: center; width: 360px; max-width: 95vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.6s;
 }
 
-/* =========================================
-   4. بورد اللعبة (الصورة الحقيقية)
-   ========================================= */
-#board-canvas-container {
-    position: relative; 
-    width: 330px; height: 330px; /* المقاس ده لازم يطابق حسابات الـ JS */
-    margin: 10px auto;
-    border: 4px solid #23074d;
-    border-radius: 10px;
-    /* استدعاء الصورة اللي بعتها */
-    background-image: url('snake-and-leader-board.png'); 
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
-}
-
-/* =========================================
-   5. قطع اللاعبين والأنيميشن الاحترافي
-   ========================================= */
-.piece {
+.loading-full-screen::before {
+    content: "";
     position: absolute;
-    width: 24px; height: 24px; /* حجم مناسب للمربع في الصورة */
-    border-radius: 50%;
-    border: 2px solid white;
-    z-index: 10;
-    /* الأنيميشن اللي يخلي القطعة تمشي بنعومة */
-    transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1);
-    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
-    /* نقطة الارتكاز عشان الحسابات تبدأ من تحت شمال */
-    bottom: 0; left: 0; 
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
 }
 
-.p1-bg { background: #ff2e63; }
-.p2-bg { background: #08d9d6; }
-.p3-bg { background: #f1c40f; }
-.p4-bg { background: #9b59b6; }
+.loading-game-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+    z-index: 2;
+}
+
+.progress-circle {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: conic-gradient(#ff2e63 calc(var(--progress) * 1%), rgba(255,255,255,0.3) 0deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+.progress-circle::after {
+    content: "";
+    position: absolute;
+    width: 132px;
+    height: 132px;
+    background: #4facfe;
+    border-radius: 50%;
+}
+
+.percentage {
+    position: relative;
+    z-index: 3;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: white;
+}
+
+.loading-text {
+    margin-top: 28px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    z-index: 2;
+}
 
 /* =========================================
-   6. الأزرار والتحكم
+   شاشة القائمة (wrapper)
    ========================================= */
-button {
-    padding: 12px; font-size: 1.1rem; font-weight: bold;
-    background: #ff2e63; color: white; border: none;
-    border-radius: 12px; cursor: pointer; transition: 0.2s;
+.screen-wrap {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #fff8f0 0%, #f0f4ff 100%);
+    z-index: 100;
+    transition: opacity 0.4s;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 28px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: 380px;
+    width: 95vw;
+}
+
+.menu-logo {
+    font-size: 4.5rem;
+    animation: dice-roll 2s ease-in-out infinite alternate;
+}
+
+@keyframes dice-roll {
+    from { transform: rotate(-10deg) scale(1); }
+    to   { transform: rotate(10deg) scale(1.1); }
+}
+
+.menu-title {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #333;
+}
+
+.menu-sub {
+    color: #999;
+    font-size: 1rem;
+    margin-top: -10px;
+}
+
+/* أزرار الأوضاع */
+.mode-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     width: 100%;
 }
-button:hover { background: #ff4b7d; transform: translateY(-2px); }
-button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
 
-.roll-btn { background: #23074d; font-size: 1.2rem; margin-top: 5px; }
+.mode-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    text-align: right;
+}
 
-.dice-animation {
-    font-size: 3rem; margin: 5px 0;
-    display: inline-block;
+.local-btn {
+    background: linear-gradient(135deg, #f4845f, #f06292);
+    color: white;
+    box-shadow: 0 6px 20px rgba(244,132,95,0.35);
+}
+
+.cpu-btn {
+    background: linear-gradient(135deg, #56ccf2, #2f80ed);
+    color: white;
+    box-shadow: 0 6px 20px rgba(47,128,237,0.3);
+}
+
+.mode-btn:hover { transform: scale(1.04); }
+
+.mode-icon { font-size: 2rem; flex-shrink: 0; }
+
+.mode-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.mode-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.mode-desc {
+    font-size: 0.78rem;
+    opacity: 0.85;
+}
+
+/* أزرار عدد اللاعبين */
+.player-count-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
+
+.count-btn {
+    width: 85px;
+    height: 85px;
+    border-radius: 20px;
+    border: 3px solid #f0f0f0;
+    background: white;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.count-btn:hover {
+    border-color: #f4845f;
+    background: #fff5f0;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(244,132,95,0.25);
+}
+
+.count-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #f4845f;
+}
+
+.count-lbl {
+    font-size: 0.72rem;
+    color: #aaa;
+    font-weight: 600;
+}
+
+.back-btn {
+    background: none;
+    border: 2px solid #eee;
+    border-radius: 50px;
+    padding: 10px 28px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #777;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.back-btn:hover { border-color: #ddd; background: #fafafa; }
+
+.home-link {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.home-link:hover { color: #888; }
+
+/* =========================================
+   شاشة اللعبة
+   ========================================= */
+.play-screen {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* الشريط العلوي */
+.play-topbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-radius: 18px;
+    padding: 10px 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.topbar-btn {
+    background: #f8f8f8;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.topbar-btn:hover { background: #f0f0f0; }
+
+.turn-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #555;
+}
+
+.turn-num {
+    font-size: 1.6rem;
+    font-weight: 900;
+}
+
+.p1-color { color: #f44336; }
+.p2-color { color: #2196F3; }
+.p3-color { color: #FF9800; }
+.p4-color { color: #4CAF50; }
+
+/* بورد اللعبة */
+#board-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    border: 4px solid white;
+}
+
+#board-canvas { display: block; }
+
+/* قطع اللاعبين */
+.piece {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    transition: top 0.4s cubic-bezier(0.34,1.56,0.64,1),
+                left 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 900;
+    color: white;
+}
+
+/* أسماء / مؤشر اللاعبين */
+.players-legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.legend-item.active-turn {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transform: scale(1.06);
+}
+
+/* منطقة الزهر */
+.controls-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.dice-face {
+    font-size: 3.5rem;
     transition: transform 0.1s;
+    line-height: 1;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
 }
 
-/* نافذة الفوز */
-.modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
-    display: flex; justify-content: center; align-items: center; z-index: 2000;
-}
-.modal-card {
-    background: white; padding: 25px; border-radius: 20px; text-align: center; width: 80%;
+.roll-btn {
+    padding: 14px 50px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #f4845f, #f06292);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 20px rgba(244,132,95,0.45);
+    transition: 0.2s;
 }
 
-.back-home { text-decoration: none; color: #4facfe; font-weight: bold; margin-top: 10px; display: block; font-size: 0.9rem; }
+.roll-btn:hover:not(:disabled) { transform: scale(1.05); }
+.roll-btn:disabled { background: #ddd; color: #aaa; box-shadow: none; cursor: not-allowed; }
+
+/* رسالة الحدث */
+.event-msg {
+    background: white;
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #444;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transition: opacity 0.4s;
+    text-align: center;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   شاشة الفوز
+   ========================================= */
+.win-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 300;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.win-card {
+    background: white;
+    border-radius: 28px;
+    padding: 44px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: popUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    max-width: 340px;
+    width: 90vw;
+}
+
+@keyframes popUp {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.win-trophy {
+    font-size: 4.5rem;
+    animation: trophy-bounce 0.5s ease-out 0.2s both;
+}
+
+@keyframes trophy-bounce {
+    from { transform: scale(0.3) rotate(-20deg); }
+    to   { transform: scale(1) rotate(0); }
+}
+
+.win-title { font-size: 2.2rem; font-weight: 900; color: #333; }
+.win-sub   { font-size: 1.1rem; color: #777; }
+
+.win-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/* =========================================
+   ريسبونسيف
+   ========================================= */
+@media (max-width: 400px) {
+    .menu-card  { padding: 28px 20px; }
+    .win-card   { padding: 30px 18px; }
+    .roll-btn   { padding: 13px 35px; font-size: 1.1rem; }
+}
