@@ -1,0 +1,386 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* =========================================
+   الجسم الأساسي
+   ========================================= */
+body.snake-body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #4a7c2f;
+    overflow: hidden;
+}
+
+/* =========================================
+   1. شاشة التحميل
+   ========================================= */
+.loading-full-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.6s ease;
+}
+
+.loading-full-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.loading-game-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+    z-index: 2;
+}
+
+.progress-circle {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: conic-gradient(#ff2e63 calc(var(--progress) * 1%), rgba(255,255,255,0.3) 0deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+.progress-circle::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: #4facfe;
+    border-radius: 50%;
+}
+
+.percentage {
+    position: relative;
+    z-index: 3;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.loading-text {
+    margin-top: 30px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    z-index: 2;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   2. شاشة البداية
+   ========================================= */
+.snake-start-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #4a7c2f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    gap: 18px;
+    transition: opacity 0.4s ease;
+}
+
+.game-header-bar h1 {
+    font-size: 2.4rem;
+    color: white;
+    text-align: center;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+.game-header-bar h1 span { color: #ff2e63; }
+
+.snake-logo-anim {
+    font-size: 5rem;
+    animation: snake-bounce 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes snake-bounce {
+    from { transform: translateY(0) rotate(-5deg); }
+    to   { transform: translateY(-12px) rotate(5deg); }
+}
+
+.best-score-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0,0,0,0.2);
+    border-radius: 14px;
+    padding: 10px 40px;
+}
+
+.best-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.best-value {
+    color: #ffd700;
+    font-size: 2rem;
+    font-weight: 900;
+    text-shadow: 0 0 12px rgba(255,215,0,0.6);
+}
+
+.game-hint {
+    color: rgba(255,255,255,0.75);
+    font-size: 1rem;
+    text-align: center;
+}
+
+.play-btn-snake {
+    background: #ff2e63;
+    color: white;
+    border: none;
+    padding: 15px 55px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255,46,99,0.5);
+    transition: 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.play-btn-snake:hover, .play-btn-snake:active {
+    transform: scale(1.08);
+}
+
+/* =========================================
+   3. شاشة اللعبة
+   ========================================= */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* الشريط العلوي - نفس لون حدود الكانفاس */
+.game-top-bar {
+    width: 400px;
+    background: #578a3d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-radius: 8px 8px 0 0;
+    border: 4px solid #578a3d;
+    border-bottom: none;
+}
+
+.bar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    direction: ltr;
+}
+
+.bar-icon { font-size: 1.2rem; }
+
+.bar-score {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: white;
+    min-width: 28px;
+}
+
+.best-val { color: #ffd700; }
+
+.bar-sep {
+    width: 1px;
+    height: 20px;
+    background: rgba(255,255,255,0.3);
+    margin: 0 6px;
+}
+
+.bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    direction: ltr;
+}
+
+.bar-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: white;
+    text-decoration: none;
+    padding: 2px 5px;
+    border-radius: 5px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.bar-btn:hover { background: rgba(255,255,255,0.15); }
+
+/* الكانفاس */
+canvas {
+    display: block;
+    border: 4px solid #578a3d;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-width: 100vw;
+}
+
+/* =========================================
+   4. شاشة Game Over
+   ========================================= */
+.gameover-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeInScale 0.4s ease-out;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.gameover-box {
+    background: #3d6b28;
+    border: 3px solid #578a3d;
+    border-radius: 20px;
+    padding: 40px 50px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.gameover-icon {
+    font-size: 3rem;
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%,100% { transform: rotate(0); }
+    25%      { transform: rotate(-10deg); }
+    75%      { transform: rotate(10deg); }
+}
+
+.gameover-box h2 { font-size: 1.9rem; margin: 0; }
+
+.gameover-stats {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 14px 28px;
+}
+
+.stat-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: white;
+}
+
+.best-color { color: #ffd700; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.2);
+}
+
+.new-record-msg {
+    color: #ffd700;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+
+.gameover-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.back-btn-go {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.back-btn-go:hover { background: rgba(255,255,255,0.25); }
+
+/* =========================================
+   موبايل ريسبونسيف
+   ========================================= */
+@media (max-width: 430px) {
+    canvas {
+        width: 100vw !important;
+        height: 100vw !important;
+    }
+
+    .game-top-bar {
+        width: 100vw;
+        border-radius: 0;
+        border-right: none;
+        border-left: none;
+    }
+
+    .gameover-box { padding: 30px 25px; margin: 0 15px; }
+}

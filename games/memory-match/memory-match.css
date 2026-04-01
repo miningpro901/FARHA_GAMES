@@ -1,0 +1,170 @@
+/* =========================================
+   1. التنسيقات الأساسية (أصل تصميمك)
+   ========================================= */
+body.memory-body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+/* =========================================
+   2. شاشة التحميل
+   ========================================= */
+.loading-full-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.loading-full-screen::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.progress-circle {
+    position: relative; width: 150px; height: 150px; border-radius: 50%;
+    background: conic-gradient(#ff2e63 calc(var(--progress) * 1%), rgba(255, 255, 255, 0.3) 0deg);
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+}
+
+.progress-circle::after {
+    content: ""; position: absolute; width: 120px; height: 120px;
+    background: #4facfe; border-radius: 50%;
+}
+
+.percentage {
+    position: relative; z-index: 3;
+    font-size: 2rem; font-weight: 900; color: white;
+}
+
+.loading-text, .loading-game-title {
+    color: white; font-weight: bold; z-index: 2;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+.loading-game-title { font-size: 1.5rem; letter-spacing: 3px; margin-bottom: 20px; }
+.loading-text { margin-top: 20px; font-size: 1.2rem; }
+
+/* =========================================
+   3. حاوية اللعبة والشاشات (إضافة دعم المستويات)
+   ========================================= */
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    text-align: center;
+    display: flex; flex-direction: column; gap: 15px;
+    max-width: 95vw;
+}
+
+/* تنسيق الشاشات (جديد) */
+.screen { display: flex; flex-direction: column; gap: 15px; }
+
+/* أزرار المستويات (جديد بستايلك) */
+.level-btns { display: flex; flex-direction: column; gap: 10px; }
+.level-btns button {
+    padding: 12px; font-size: 1.1rem; font-weight: bold;
+    background: #ff2e63; color: white; border: none; border-radius: 50px;
+    cursor: pointer; transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(255, 46, 99, 0.3);
+}
+.level-btns button:hover { transform: scale(1.05); background: #ff4b7d; }
+
+/* لوحة الأرقام القياسية (جديد) */
+.best-scores-board {
+    background: #f0f2f5; padding: 12px; border-radius: 12px;
+    border: 2px dashed #4facfe; margin-top: 10px;
+}
+.score-item { font-size: 0.9rem; font-weight: bold; color: #444; margin: 5px 0; }
+.score-item span { color: #ff2e63; }
+
+/* =========================================
+   4. شبكة الكروت (أصل تصميمك)
+   ========================================= */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    perspective: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    width: 75px; height: 75px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    cursor: pointer;
+}
+
+@media (max-width: 400px) {
+    .card { width: 65px; height: 65px; }
+    .memory-grid { gap: 8px; }
+}
+
+.card.flipped { transform: rotateY(180deg); }
+
+.card-front, .card-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 12px; font-size: 2.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.card-front {
+    background-color: #ff2e63;
+    color: white;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.25) 2px, transparent 2px);
+    background-size: 15px 15px; 
+}
+
+.card-back {
+    background: #ffffff;
+    transform: rotateY(180deg);
+    border: 3px solid #4facfe;
+}
+
+/* =========================================
+   5. نافذة الفوز (Modal) - تصميم بسيط
+   ========================================= */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white; padding: 25px; border-radius: 20px;
+    text-align: center; width: 85%; max-width: 300px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.win-details { margin: 15px 0; font-weight: bold; color: #333; }
+.modal-btn {
+    background: #ff2e63; color: white; border: none;
+    padding: 10px 25px; border-radius: 50px; cursor: pointer;
+    font-weight: bold; box-shadow: 0 4px 10px rgba(255, 46, 99, 0.3);
+}
+
+/* التنسيقات العامة للعدادات */
+.stats {
+    display: flex; justify-content: space-around;
+    background: #f0f2f5; padding: 10px; border-radius: 10px;
+    font-size: 1.1rem; font-weight: bold; color: #ff2e63;
+}
+.controls { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.home-link { text-decoration: none; color: #4facfe; font-weight: bold; }
+.back-btn { background: #eee; border: none; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: bold; color: #666; }

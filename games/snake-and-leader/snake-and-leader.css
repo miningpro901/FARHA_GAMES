@@ -1,0 +1,109 @@
+/* =========================================
+   1. التنسيقات الأساسية
+   ========================================= */
+body.snake-body {
+    margin: 0; padding: 0;
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    overflow: hidden;
+}
+
+/* =========================================
+   2. شاشة التحميل (مهمة جداً عشان الصورة تحمل)
+   ========================================= */
+.loading-full-screen {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 9999; transition: opacity 0.5s;
+}
+.progress-circle {
+    position: relative; width: 120px; height: 120px; border-radius: 50%;
+    background: conic-gradient(#ff2e63 calc(var(--progress) * 1%), rgba(255, 255, 255, 0.3) 0deg);
+    display: flex; justify-content: center; align-items: center;
+}
+.progress-circle::after {
+    content: ""; position: absolute; width: 100px; height: 100px;
+    background: #4facfe; border-radius: 50%;
+}
+.percentage { position: relative; z-index: 3; color: white; font-size: 1.5rem; font-weight: bold; }
+
+/* =========================================
+   3. حاوية اللعبة (الكارد البيضاء)
+   ========================================= */
+.game-container {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 15px; border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center; width: 360px; max-width: 95vw;
+}
+
+/* =========================================
+   4. بورد اللعبة (الصورة الحقيقية)
+   ========================================= */
+#board-canvas-container {
+    position: relative; 
+    width: 330px; height: 330px; /* المقاس ده لازم يطابق حسابات الـ JS */
+    margin: 10px auto;
+    border: 4px solid #23074d;
+    border-radius: 10px;
+    /* استدعاء الصورة اللي بعتها */
+    background-image: url('snake-and-leader-board.png'); 
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   5. قطع اللاعبين والأنيميشن الاحترافي
+   ========================================= */
+.piece {
+    position: absolute;
+    width: 24px; height: 24px; /* حجم مناسب للمربع في الصورة */
+    border-radius: 50%;
+    border: 2px solid white;
+    z-index: 10;
+    /* الأنيميشن اللي يخلي القطعة تمشي بنعومة */
+    transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    /* نقطة الارتكاز عشان الحسابات تبدأ من تحت شمال */
+    bottom: 0; left: 0; 
+}
+
+.p1-bg { background: #ff2e63; }
+.p2-bg { background: #08d9d6; }
+.p3-bg { background: #f1c40f; }
+.p4-bg { background: #9b59b6; }
+
+/* =========================================
+   6. الأزرار والتحكم
+   ========================================= */
+button {
+    padding: 12px; font-size: 1.1rem; font-weight: bold;
+    background: #ff2e63; color: white; border: none;
+    border-radius: 12px; cursor: pointer; transition: 0.2s;
+    width: 100%;
+}
+button:hover { background: #ff4b7d; transform: translateY(-2px); }
+button:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+.roll-btn { background: #23074d; font-size: 1.2rem; margin-top: 5px; }
+
+.dice-animation {
+    font-size: 3rem; margin: 5px 0;
+    display: inline-block;
+    transition: transform 0.1s;
+}
+
+/* نافذة الفوز */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    display: flex; justify-content: center; align-items: center; z-index: 2000;
+}
+.modal-card {
+    background: white; padding: 25px; border-radius: 20px; text-align: center; width: 80%;
+}
+
+.back-home { text-decoration: none; color: #4facfe; font-weight: bold; margin-top: 10px; display: block; font-size: 0.9rem; }

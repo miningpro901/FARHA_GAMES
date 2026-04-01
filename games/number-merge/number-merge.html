@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Farha Games | دمج الأرقام</title>
+    <link rel="stylesheet" href="number-merge.css">
+</head>
+<body class="merge-body">
+
+    <!-- شاشة التحميل -->
+    <div id="loading-layer" class="loading-full-screen">
+        <p class="loading-game-title">2048</p>
+        <div class="progress-circle" id="circle" style="--progress: 0;">
+            <div class="percentage" id="percent">0%</div>
+        </div>
+        <p class="loading-text">جاري ترتيب الأرقام...</p>
+    </div>
+
+    <!-- شاشة البداية -->
+    <div class="merge-start-screen" id="merge-start-screen" style="display: none; opacity: 0;">
+        <header class="game-header-bar">
+            <h1>FARHA <span>GAMES</span></h1>
+        </header>
+        <div class="start-content">
+            <div class="tile-preview-row">
+                <div class="preview-tile tile-2">2</div>
+                <div class="preview-tile tile-8">8</div>
+                <div class="preview-tile tile-64">64</div>
+                <div class="preview-tile tile-512">512</div>
+            </div>
+            <div class="best-score-display">
+                <span class="best-label">أعلى نقطة</span>
+                <span class="best-value" id="best-score-start">0</span>
+            </div>
+            <p class="game-hint">ادمج الأرقام المتشابهة للوصول لـ 2048!</p>
+            <button class="play-btn-merge" id="play-btn-merge">العب الآن</button>
+        </div>
+    </div>
+
+    <!-- شاشة اللعبة -->
+    <div class="game-container" id="game-container" style="display: none;">
+        <div class="game-top-bar">
+            <a href="/dashboard.html" class="back-link">✖</a>
+            <h2 class="game-title-bar">دمج الأرقام</h2>
+            <div class="scores-wrap">
+                <div class="score-box">
+                    <span class="score-lbl">نقاط</span>
+                    <span class="score-val" id="score">0</span>
+                </div>
+                <div class="score-box best-box">
+                    <span class="score-lbl">أعلى</span>
+                    <span class="score-val best-val" id="best-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-container" id="grid-container" dir="ltr"></div>
+
+        <div class="game-controls">
+            <button class="ctrl-btn" onclick="resetGame()">🔄 لعبة جديدة</button>
+        </div>
+
+        <p class="swipe-hint">اسحب أو استخدم الأسهم للتحريك</p>
+    </div>
+
+    <!-- شاشة نهاية اللعبة -->
+    <div class="gameover-screen" id="gameover-screen" style="display: none;">
+        <div class="gameover-box">
+            <div class="gameover-icon" id="gameover-icon">😵</div>
+            <h2 id="gameover-title">انتهت اللعبة!</h2>
+            <div class="gameover-stats">
+                <div class="stat-block">
+                    <span class="stat-label">نقاطك</span>
+                    <span class="stat-value" id="final-score">0</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-block">
+                    <span class="stat-label">أعلى نقطة</span>
+                    <span class="stat-value best-color" id="final-best">0</span>
+                </div>
+            </div>
+            <p class="new-record-msg" id="new-record-msg" style="display:none;">🏆 رقم قياسي جديد!</p>
+            <div class="gameover-btns">
+                <button class="play-btn-merge" id="retry-btn">العب مجدداً</button>
+                <a href="/dashboard.html" class="back-btn-go">الداشبورد</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة الفوز بـ 2048 -->
+    <div class="win-screen" id="win-screen" style="display: none;">
+        <div class="win-box">
+            <div class="win-icon">🏆</div>
+            <h2>وصلت لـ 2048!</h2>
+            <p class="win-sub">إنجاز رائع — ممكن تكمل للأعلى!</p>
+            <div class="gameover-btns">
+                <button class="play-btn-merge" id="continue-btn">استكمال</button>
+                <button class="ctrl-btn" id="new-after-win-btn">لعبة جديدة</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="number-merge.js"></script>
+</body>
+</html>

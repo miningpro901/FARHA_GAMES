@@ -1,0 +1,512 @@
+/* =========================================
+   الجسم الأساسي
+   ========================================= */
+body.xo-body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1040, #0d1b4b);
+}
+
+/* =========================================
+   1. شاشة التحميل — نفس تصميم Snake
+   ========================================= */
+.loading-full-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.6s ease;
+}
+
+.loading-full-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.loading-game-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+    z-index: 2;
+}
+
+.progress-circle {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: conic-gradient(#ff2e63 calc(var(--progress) * 1%), rgba(255, 255, 255, 0.3) 0deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+}
+
+.progress-circle::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: #4facfe;
+    border-radius: 50%;
+}
+
+.percentage {
+    position: relative;
+    z-index: 3;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.loading-text {
+    margin-top: 30px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: white;
+    z-index: 2;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   2. شاشة البداية
+   ========================================= */
+.xo-start-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a1040, #0d1b4b);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.4s ease;
+}
+
+.game-header-bar h1 {
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.game-header-bar h1 span {
+    color: #ff2e63;
+}
+
+.game-intro-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.xo-preview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 10px 0;
+}
+
+.preview-x {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #ff2e63;
+    text-shadow: 0 0 20px rgba(255, 46, 99, 0.5);
+    animation: pulse-x 1.5s infinite alternate;
+}
+
+.preview-o {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #4facfe;
+    text-shadow: 0 0 20px rgba(79, 172, 254, 0.5);
+    animation: pulse-o 1.5s infinite alternate;
+}
+
+.preview-vs {
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes pulse-x {
+    from { transform: scale(1); }
+    to   { transform: scale(1.15); }
+}
+
+@keyframes pulse-o {
+    from { transform: scale(1.15); }
+    to   { transform: scale(1); }
+}
+
+.game-hint {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 0;
+}
+
+.play-btn-xo {
+    background: #ff2e63;
+    color: white;
+    border: none;
+    padding: 15px 50px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 46, 99, 0.4);
+    transition: 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.play-btn-xo:hover {
+    transform: scale(1.1);
+    background: #ff4b7d;
+}
+
+/* =========================================
+   3. شاشة اللعبة
+   ========================================= */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 10px;
+    box-sizing: border-box;
+}
+
+.game-top-bar {
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+.back-link {
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+    background: #ff2e63;
+    padding: 4px 12px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    background: #ff4b7d;
+}
+
+.turn-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.turn-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.turn-dot.x-dot { background: #ff2e63; box-shadow: 0 0 8px rgba(255,46,99,0.6); }
+.turn-dot.o-dot { background: #4facfe; box-shadow: 0 0 8px rgba(79,172,254,0.6); }
+
+.score-board {
+    font-size: 0.95rem;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.score-x { color: #ff2e63; font-weight: 900; font-size: 1.1rem; }
+.score-o { color: #4facfe; font-weight: 900; font-size: 1.1rem; }
+.score-sep { color: rgba(255,255,255,0.4); }
+
+/* =========================================
+   4. شبكة اللعبة
+   ========================================= */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    user-select: none;
+}
+
+.cell:hover:not(.x):not(.o) {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+.cell.x {
+    color: #ff2e63;
+    text-shadow: 0 0 15px rgba(255, 46, 99, 0.6);
+    background: rgba(255, 46, 99, 0.1);
+}
+
+.cell.o {
+    color: #4facfe;
+    text-shadow: 0 0 15px rgba(79, 172, 254, 0.6);
+    background: rgba(79, 172, 254, 0.1);
+}
+
+.cell.winner {
+    animation: winner-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes winner-pulse {
+    from { transform: scale(1); }
+    to   { transform: scale(1.1); }
+}
+
+/* =========================================
+   5. زرار إعادة الجولة
+   ========================================= */
+.reset-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* =========================================
+   6. شاشة النتيجة
+   ========================================= */
+.result-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeInScale 0.4s ease-out;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.result-box {
+    background: linear-gradient(135deg, #1a1040, #0d1b4b);
+    border: 1px solid rgba(100, 220, 255, 0.25);
+    border-radius: 24px;
+    padding: 45px 55px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(100, 220, 255, 0.15);
+    color: white;
+}
+
+.result-icon {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.result-box h2 {
+    font-size: 2rem;
+    margin: 0 0 10px;
+    color: white;
+}
+
+.result-sub {
+    font-size: 1.1rem;
+    color: rgba(100, 220, 255, 0.8);
+    margin: 5px 0 30px;
+    font-weight: 600;
+}
+
+.result-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.back-btn-go {
+    display: inline-block;
+    padding: 14px 35px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.back-btn-go:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================
+   شاشة اختيار النمط
+   ========================================= */
+.mode-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a1040, #0d1b4b);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.4s ease;
+    gap: 30px;
+}
+
+.mode-title {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.mode-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mode-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    padding: 35px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    min-width: 140px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.mode-card:hover {
+    background: rgba(255, 46, 99, 0.15);
+    border-color: #ff2e63;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 46, 99, 0.2);
+}
+
+.mode-icon {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.mode-label {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: white;
+}
+
+.mode-sub {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   موبايل ريسبونسيف
+   ========================================= */
+@media (max-width: 420px) {
+    .board {
+        grid-template-columns: repeat(3, 85px);
+        grid-template-rows: repeat(3, 85px);
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .cell {
+        width: 85px;
+        height: 85px;
+        font-size: 2.6rem;
+    }
+
+    .result-box {
+        padding: 35px 30px;
+        margin: 0 15px;
+    }
+
+    .game-top-bar {
+        max-width: 95vw;
+    }
+}

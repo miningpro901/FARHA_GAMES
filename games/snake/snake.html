@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Farha Games | الثعبان</title>
+    <link rel="stylesheet" href="snake.css">
+</head>
+<body class="snake-body">
+
+    <!-- شاشة التحميل -->
+    <div id="loading-layer" class="loading-full-screen">
+        <p class="loading-game-title">SNAKE GAME</p>
+        <div class="progress-circle" id="circle" style="--progress: 0;">
+            <div class="percentage" id="percent">0%</div>
+        </div>
+        <p class="loading-text">جاري تحميل اللعبة</p>
+    </div>
+
+    <!-- شاشة البداية -->
+    <div class="snake-start-screen" id="snake-start-screen" style="display: none; opacity: 0;">
+        <header class="game-header-bar">
+            <h1>FARHA <span>GAMES</span></h1>
+        </header>
+        <div class="game-intro-content">
+            <div class="snake-logo-anim">🐍</div>
+            <div class="best-score-display">
+                <span class="best-label">أعلى نقطة</span>
+                <span class="best-value" id="best-score-start">0</span>
+            </div>
+            <p class="game-hint">اسحب بصباعك أو استخدم الأسهم للتحكم</p>
+            <button class="play-btn-snake" id="play-btn-snake">العب الآن</button>
+        </div>
+    </div>
+
+    <!-- شاشة اللعبة -->
+    <div class="game-container" id="game-container" style="display: none;">
+        <div class="game-top-bar">
+            <div class="bar-left">
+                <span class="bar-icon">🍎</span>
+                <span class="bar-score" id="score">0</span>
+                <span class="bar-sep"></span>
+                <span class="bar-icon">🏆</span>
+                <span class="bar-score best-val" id="best-score-bar">0</span>
+            </div>
+            <div class="bar-right">
+                <button class="bar-btn" id="sound-btn" title="صوت">🔊</button>
+                <a href="/dashboard.html" class="bar-btn" title="خروج">✕</a>
+            </div>
+        </div>
+
+        <canvas id="snakeGame" width="400" height="400"></canvas>
+    </div>
+
+    <!-- شاشة Game Over -->
+    <div class="gameover-screen" id="gameover-screen" style="display: none;">
+        <div class="gameover-box">
+            <div class="gameover-icon">🐍</div>
+            <h2>انتهت اللعبة!</h2>
+            <div class="gameover-stats">
+                <div class="stat-block">
+                    <span class="stat-label">نقاطك</span>
+                    <span class="stat-value" id="final-score">0</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-block">
+                    <span class="stat-label">أعلى نقطة</span>
+                    <span class="stat-value best-color" id="final-best">0</span>
+                </div>
+            </div>
+            <p class="new-record-msg" id="new-record-msg" style="display:none;">🏆 رقم قياسي جديد!</p>
+            <div class="gameover-btns">
+                <button class="play-btn-snake" id="retry-btn">العب مجدداً</button>
+                <a href="/dashboard.html" class="back-btn-go">الداشبورد</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            let progress = 0;
+            const percentText = document.getElementById('percent');
+            const circle = document.getElementById('circle');
+            const loadingLayer = document.getElementById('loading-layer');
+            const startScreen = document.getElementById('snake-start-screen');
+
+            const loadInterval = setInterval(() => {
+                progress += Math.random() * 1.5 + 0.5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(loadInterval);
+                    setTimeout(() => {
+                        loadingLayer.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingLayer.style.display = 'none';
+                            startScreen.style.display = 'flex';
+                            setTimeout(() => startScreen.style.opacity = '1', 10);
+                        }, 600);
+                    }, 300);
+                }
+                percentText.innerText = progress.toFixed(1) + "%";
+                circle.style.setProperty('--progress', progress);
+            }, 100);
+        };
+    </script>
+
+    <script src="snake.js"></script>
+</body>
+</html>

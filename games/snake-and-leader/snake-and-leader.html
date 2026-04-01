@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Farha Games | السلم والثعبان Pro</title>
+    <link rel="stylesheet" href="snake-and-leader.css">
+</head>
+<body class="snake-body">
+
+    <div id="loading-layer" class="loading-full-screen">
+        <p class="loading-game-title">FARHA GAMES</p>
+        <div class="progress-circle" id="circle" style="--progress: 0;">
+            <div class="percentage" id="percent">0%</div>
+        </div>
+        <p class="loading-text">جاري تجهيز السلالم وترويض الثعابين...</p>
+    </div>
+
+    <div class="game-container" id="game-container" style="display: none;">
+        
+        <div id="main-menu" class="screen">
+            <h1 class="game-title">السلم والثعبان 🎲</h1>
+            <div class="menu-btns">
+                <button class="btn-main" onclick="showSubMenu('multiplayer')">لعب محلي (أصدقاء) 👥</button>
+                <button class="btn-sub" onclick="showSubMenu('vs-computer')">تحدي الكمبيوتر 🤖</button>
+            </div>
+            <a href="../../dashboard.html" class="back-home">العودة للرئيسية</a>
+        </div>
+
+        <div id="players-menu" class="screen" style="display: none;">
+            <h2 id="menu-title">كم عدد المغامرين؟</h2>
+            <div class="player-options">
+                <button onclick="setupGame(2)">2 لاعبين</button>
+                <button onclick="setupGame(3)">3 لاعبين</button>
+                <button onclick="setupGame(4)">4 لاعبين</button>
+            </div>
+            <button class="btn-back" onclick="goBack()">🔙 رجوع للقائمة</button>
+        </div>
+
+        <div id="play-screen" class="screen" style="display: none;">
+            <div class="game-header">
+                <div class="player-turn">دور اللاعب: <span id="p-turn" class="p1-color">1</span></div>
+            </div>
+
+            <div id="board-canvas-container">
+                <div id="piece-1" class="piece p1-bg"></div>
+                <div id="piece-2" class="piece p2-bg"></div>
+                <div id="piece-3" class="piece p3-bg" style="display:none"></div>
+                <div id="piece-4" class="piece p4-bg" style="display:none"></div>
+            </div>
+
+            <div class="controls-area">
+                <div id="dice-view" class="dice-animation">🎲</div>
+                <button id="roll-btn" class="roll-btn" onclick="handleRoll()">ارمي الزهر 🎲</button>
+                <button class="reset-mini" onclick="location.reload()">🔄 إعادة اللعبة</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="win-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="winner-icon">🏆</div>
+            <h2 id="winner-name">اللاعب 1 هو البطل!</h2>
+            <p>لقد وصلت للنهاية وتخطيت الثعبان الأخير!</p>
+            <button onclick="location.reload()">العب مرة أخرى</button>
+        </div>
+    </div>
+
+    <script src="snake-and-leader.js"></script>
+</body>
+</html>
