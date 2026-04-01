@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Farha Games | تكوين الكلمات</title>
+    <link rel="stylesheet" href="word-connect.css">
+</head>
+<body class="wc-body">
+
+    <!-- شاشة التحميل -->
+    <div id="loading-layer" class="loading-full-screen">
+        <p class="loading-game-title">WORD CONNECT</p>
+        <div class="progress-circle" id="circle-load" style="--progress: 0;">
+            <div class="percentage" id="percent">0%</div>
+        </div>
+        <p class="loading-text">جاري تحضير الكلمات... ✏️</p>
+    </div>
+
+    <!-- شاشة اللعبة -->
+    <div id="game-screen" class="game-screen" style="display:none;">
+
+        <!-- الشريط العلوي -->
+        <div class="top-bar">
+            <a href="/dashboard.html" class="tb-btn">✕</a>
+            <div class="level-info">
+                <span class="level-label">المستوى</span>
+                <span class="level-num" id="level-num">1</span>
+                <span class="level-total" id="level-total">/ 100</span>
+            </div>
+            <button class="tb-btn hint-btn" id="hint-btn" title="تلميح">💡</button>
+        </div>
+
+        <!-- التقدم -->
+        <div class="progress-bar-row">
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- شبكة الكلمات المتقاطعة -->
+        <div class="crossword-wrap">
+            <div class="crossword-grid" id="crossword-grid" dir="ltr"></div>
+        </div>
+
+        <!-- معاينة الكلمة الحالية -->
+        <div class="word-preview" id="word-preview">
+            <span id="preview-text"></span>
+        </div>
+
+        <!-- دائرة الحروف -->
+        <div class="circle-area">
+            <div class="letter-circle" id="letter-circle">
+                <svg id="line-svg" class="line-svg" xmlns="http://www.w3.org/2000/svg">
+                    <path id="line-path" fill="none" stroke="rgba(255,255,255,0.85)"
+                          stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle id="line-dot" r="8" fill="rgba(255,255,255,0.9)" cx="-100" cy="-100"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- الكلمات المكتشفة -->
+        <div class="found-row" id="found-row"></div>
+    </div>
+
+    <!-- شاشة إتمام المستوى -->
+    <div id="win-screen" class="win-screen" style="display:none;">
+        <div class="win-card">
+            <div class="win-star">⭐</div>
+            <h2 class="win-title">أحسنت!</h2>
+            <p class="win-sub" id="win-sub">اكتشفت كل الكلمات</p>
+            <button class="next-btn" id="next-btn">المستوى التالي ←</button>
+            <a href="/dashboard.html" class="home-link-small">🏠 الرئيسية</a>
+        </div>
+    </div>
+
+    <script src="word-connect.js"></script>
+
+    <script>
+    window.onload = function () {
+        let progress = 0;
+        const pEl = document.getElementById('percent');
+        const cEl = document.getElementById('circle-load');
+        const lEl = document.getElementById('loading-layer');
+        const gEl = document.getElementById('game-screen');
+
+        const iv = setInterval(() => {
+            progress += Math.random() * 2.5 + 1;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(iv);
+                setTimeout(() => {
+                    lEl.style.opacity = '0';
+                    lEl.style.transition = 'opacity 0.6s';
+                    setTimeout(() => {
+                        lEl.style.display = 'none';
+                        gEl.style.display = 'flex';
+                        WC.start();
+                    }, 600);
+                }, 300);
+            }
+            pEl.innerText = progress.toFixed(1) + '%';
+            cEl.style.setProperty('--progress', progress);
+        }, 50);
+    };
+    </script>
+</body>
+</html>
