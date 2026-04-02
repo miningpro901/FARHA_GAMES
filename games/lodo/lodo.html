@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرحباً بك في فرحة جيمز | Farha Games</title>
+    <link rel="stylesheet" href="lodo.css">
+</head>
+<body>
+
+    <div id="loading-layer" class="loading-full-screen">
+        <p class="loading-game-title">LODO GAME</p>
+        <div class="progress-circle" id="circle" style="--progress: 0;">
+            <div class="percentage" id="percent">0%</div>
+        </div>
+        <p class="loading-text">جاري تحميل اللعبة</p>
+    </div>
+    
+    <div id="main-interface" style="display: none;">
+        <div class="background-grid">
+            <div class="quadrant yellow-top-right"></div>
+            <div class="quadrant blue-top-left"></div>
+            <div class="quadrant green-bottom-right"></div>
+            <div class="quadrant red-bottom-left"></div>
+        </div>
+
+        <div class="main-content">
+            <h1 class="logo-text">فرحة جيمز</h1>
+            <p class="tagline">عالم من الألعاب والمرح بانتظارك</p>
+            <a href="dashboard.html" class="start-btn">ابدأ اللعب 🎮</a>
+        </div>
+    </div>
+
+    <script src="lodo.js"></script>
+</body>
+</html>
